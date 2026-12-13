@@ -42,6 +42,7 @@
   --c-swim:#7fb3c4;
   --c-beach:#d6a06a;
   --c-golf:#9bbd63;
+  --c-padel:#e07fa8;
   --c-sonst:#9aa0b3;
   --gold:#d4b46a;
   --gold-ink:#f3e2b3;
@@ -55,7 +56,7 @@
   --bg:#f4f5f8;--surface:#ffffff;--surface-2:#eceef3;--line:#dfe2ea;--ink:#13151c;--muted:#5d6475;--faint:#8b91a2;
   --accent:#c4593c;--live:#e0283b;
   --c-fussball:#3f8a66;--c-darts:#b35a5a;--c-rugby:#98723f;--c-handball:#4a71a3;--c-motorsport:#6d60a6;--c-rad:#985b83;
-  --c-winter:#4f7fb0;--c-af:#a1633b;--c-la:#937a2f;--c-swim:#2f849c;--c-beach:#ae6d35;--c-golf:#5f8a2c;--c-sonst:#6b7183;
+  --c-winter:#4f7fb0;--c-af:#a1633b;--c-la:#937a2f;--c-swim:#2f849c;--c-beach:#ae6d35;--c-golf:#5f8a2c;--c-padel:#b23f73;--c-sonst:#6b7183;
   --gold:#b08a2e;--gold-ink:#7a5a12;--soon-ink:#a4472c;--live-ink:#c41d30;--info-ink:#3b4150;--shade:rgba(0,0,0,.05);
   color-scheme:light;
 }
@@ -64,7 +65,7 @@
     --bg:#f4f5f8;--surface:#ffffff;--surface-2:#eceef3;--line:#dfe2ea;--ink:#13151c;--muted:#5d6475;--faint:#8b91a2;
     --accent:#c4593c;--live:#e0283b;
     --c-fussball:#3f8a66;--c-darts:#b35a5a;--c-rugby:#98723f;--c-handball:#4a71a3;--c-motorsport:#6d60a6;--c-rad:#985b83;
-    --c-winter:#4f7fb0;--c-af:#a1633b;--c-la:#937a2f;--c-swim:#2f849c;--c-beach:#ae6d35;--c-golf:#5f8a2c;--c-sonst:#6b7183;
+    --c-winter:#4f7fb0;--c-af:#a1633b;--c-la:#937a2f;--c-swim:#2f849c;--c-beach:#ae6d35;--c-golf:#5f8a2c;--c-padel:#b23f73;--c-sonst:#6b7183;
     --gold:#b08a2e;--gold-ink:#7a5a12;--soon-ink:#a4472c;--live-ink:#c41d30;--info-ink:#3b4150;--shade:rgba(0,0,0,.05);
     color-scheme:light;
   }
@@ -636,7 +637,7 @@ function titleHtml(e,big){
 }
 
 /* ---- Personalisierung (pro Gerät gespeichert) ---- */
-const ALL_SPORTS=["Fußball","Darts","Handball","Rugby","Radsport","Motorsport","Wintersport","American Football","Leichtathletik","Schwimmen","Beachvolleyball","Golf"];
+const ALL_SPORTS=["Fußball","Darts","Handball","Rugby","Radsport","Motorsport","Wintersport","American Football","Leichtathletik","Schwimmen","Beachvolleyball","Golf","Padel"];
 const SUBS={"Wintersport":["Biathlon","Ski alpin","Skispringen","Langlauf","Nordische Kombination","Rodeln & Bob","Eisschnelllauf","Snowboard"],"American Football":["NFL"]};
 const ALL_SUBS=()=>Object.values(SUBS).flat();
 const SERVICES=[
@@ -649,8 +650,8 @@ const SERVICES=[
  {k:"euro",l:"Eurosport / HBO Max",m:x=>/eurosport|hbo/i.test(x)&&!FREE.includes(x.toLowerCase())}
 ];
 let PREFS=null;
-function encPrefs(p){const o={s:p.sports,d:p.disc,t:p.teams,v:p.services,h:p.hideOther?1:0,m:p.theme||"dark"};if(p.name)o.n=p.name;if(p.gc)o.c=p.gc;if(p.k)o.k=p.k;if(p.group&&p.group.length)o.g=p.group.map(f=>[f.n,f.t]);if(p.spoiler)o.x=1;return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
-function decPrefs(str){try{const o=JSON.parse(decodeURIComponent(escape(atob(str.replace(/-/g,"+").replace(/_/g,"/")))));return {sports:o.s||[],disc:o.d||null,teams:o.t||[],services:o.v||[],hideOther:!!o.h,theme:o.m||"dark",name:o.n||"",gc:o.c||"",k:o.k||"",group:(o.g||[]).map(x=>({n:x[0],t:x[1]||[]})),spoiler:!!o.x,v:2};}catch(e){return null;}}
+function encPrefs(p){const o={s:p.sports,d:p.disc,t:p.teams,v:p.services,h:p.hideOther?1:0,m:p.theme||"dark"};if(p.name)o.n=p.name;if(p.gc)o.c=p.gc;if(p.k)o.k=p.k;if(p.group&&p.group.length)o.g=p.group.map(f=>[f.n,f.t]);if(p.spoiler)o.x=1;if(p.pd)o.p=1;return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function decPrefs(str){try{const o=JSON.parse(decodeURIComponent(escape(atob(str.replace(/-/g,"+").replace(/_/g,"/")))));return {sports:o.s||[],disc:o.d||null,teams:o.t||[],services:o.v||[],hideOther:!!o.h,theme:o.m||"dark",name:o.n||"",gc:o.c||"",k:o.k||"",group:(o.g||[]).map(x=>({n:x[0],t:x[1]||[]})),spoiler:!!o.x,pd:!!o.p,v:2};}catch(e){return null;}}
 const SHARE_URL="https://lucartb.github.io/matchday";
 const SHARE_TEXT="Schau mal: Matchday zeigt, welcher Sport heute und diese Woche im TV läuft. Link in Safari öffnen, Sportarten auswählen, speichern und dann über Teilen → „Zum Home-Bildschirm“ hinzufügen.";
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -670,13 +671,14 @@ if(PREFS&&PREFS.v!==2){
   ["Wintersport","American Football","Leichtathletik","Schwimmen","Beachvolleyball"].forEach(x=>{if(!PREFS.sports.includes(x)) PREFS.sports.push(x);});
   PREFS.disc=ALL_SUBS(); PREFS.v=2; try{localStorage.setItem("md-prefs",JSON.stringify(PREFS));}catch(e){}
 }
+if(PREFS&&!PREFS.pd){if(!PREFS.sports.includes("Padel"))PREFS.sports.push("Padel");PREFS.pd=true;try{localStorage.setItem("md-prefs",JSON.stringify(PREFS));history.replaceState(null,"","#p="+encPrefs(PREFS));}catch(e){}}
 if(PREFS){PREFS.group=PREFS.group||[];PREFS.name=PREFS.name||"";PREFS.spoiler=!!PREFS.spoiler;}
 function applyTheme(){
   const t=(PREFS&&PREFS.theme)||"dark"; document.documentElement.setAttribute("data-theme",t);
   const light=t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches);
   const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content",light?"#f4f5f8":"#0a0b10");
 }
-function savePrefs(){try{localStorage.setItem("md-prefs",JSON.stringify(PREFS));}catch(e){} try{history.replaceState(null,"","#p="+encPrefs(PREFS));}catch(e){}}
+function savePrefs(){if(PREFS)PREFS.pd=true;try{localStorage.setItem("md-prefs",JSON.stringify(PREFS));}catch(e){} try{history.replaceState(null,"","#p="+encPrefs(PREFS));}catch(e){}}
 function sportsInData(){return [...new Set(ALL_SPORTS.concat(DATA.events.map(e=>e.s)))];}
 function availOf(e){
   if(!PREFS||!e.tv||!e.tv.length) return null;
@@ -714,13 +716,14 @@ const ICI={
 "Leichtathletik":`<circle cx="15.4" cy="3.4" r="2.2" fill="currentColor"/><path ${S_} d="M14.6 6.6l-2.8 6M14.2 7.4l-4.4.6-2 3.2M14.2 7.4l2.6 3.4 3.6.4M11.8 12.6l4.2 2.6-.6 5.6M11.8 12.6l-2.6 4.6-5 .8"/><path ${T_} d="M1.8 21.4h20.4" opacity=".55"/>`,
 "Schwimmen":`<circle cx="17.2" cy="7.6" r="2.2" fill="currentColor"/><path ${S_} d="M3.4 13c2.4-.6 4.4-2.6 5.6-5.2l3.4 3.2 3.4-1.6"/><path ${T_} d="M2.4 16.4c1.6 0 1.6-1.2 3.2-1.2s1.6 1.2 3.2 1.2 1.6-1.2 3.2-1.2 1.6 1.2 3.2 1.2 1.6-1.2 3.2-1.2 1.6 1.2 3.2 1.2M2.4 20.4c1.6 0 1.6-1.2 3.2-1.2s1.6 1.2 3.2 1.2 1.6-1.2 3.2-1.2 1.6 1.2 3.2 1.2 1.6-1.2 3.2-1.2 1.6 1.2 3.2 1.2"/>`,
 "Golf":`<path ${T_} d="M19.5 21.5V3.5l-4 1.8 4 1.8"/><circle cx="9" cy="3.6" r="2.2" fill="currentColor"/><path ${S_} d="M8.6 6.8l.4 6.6M8.8 8l3.2-1.6 2.4-2.6M8.8 8.6L6 10.4M9 13.4l2.6 3.2-.4 4.6M9 13.4l-2.4 3.4-.8 4"/><path ${S_} d="M14.4 3.8l-3 -1.6"/><circle cx="16.6" cy="20.6" r=".9" fill="currentColor"/><path ${T_} d="M2.5 21.5h19" opacity=".55"/>`,
+"Padel":`<circle cx="9.4" cy="4.2" r="2.2" fill="currentColor"/><path ${S_} d="M9.6 7.4l-.8 6M9.6 8.4l3.4-1.6 1.6-2.6M9.4 8.8l-3.4 2.2M8.8 13.4l3.4 3-.8 4.8M8.8 13.4l-3 3.4.4 4.4"/><rect x="13.6" y="0.8" width="3.6" height="4.2" rx="1.8" transform="rotate(25 15.4 2.9)" fill="currentColor"/><circle cx="20.2" cy="8.2" r="1.1" fill="currentColor"/><path ${T_} d="M2 21.5h20M18 21.5v-5.2h4" opacity=".55"/>`,
 "Beachvolleyball":`<path ${T_} d="M3 21.5V5M3 5.4h5.4v4.8H3M5.7 5.4v4.8M3 7.8h5.4"/><circle cx="20.2" cy="3.2" r="2.2" fill="currentColor"/><circle cx="13.6" cy="6.6" r="2.1" fill="currentColor"/><path ${S_} d="M14 9.6l-.4 5.4M14.2 10.4l2.8-2.6 1.8-2.6M14 10.6l-3.4 1.6M13.6 15l3 2.6-.6 3.6M13.6 15l-2.6 3 .4 2.8"/><path ${T_} d="M8.5 21.5h13" opacity=".55"/>`
 };
 const ICONS=Object.fromEntries(Object.entries(ICI).map(([k,v])=>[k,`<svg viewBox="0 0 24 24" fill="none">${v}</svg>`]));
 ICONS._='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg>';
 const glyph=s=>`<span class="mi">${ICONS[s]||ICONS._}</span>`;
-const COLOR={"Wintersport":"--c-winter","American Football":"--c-af","Leichtathletik":"--c-la","Schwimmen":"--c-swim","Beachvolleyball":"--c-beach","Golf":"--c-golf","Radsport":"--c-rad","Fußball":"--c-fussball","Darts":"--c-darts","Rugby":"--c-rugby","Handball":"--c-handball","Motorsport":"--c-motorsport"};
-const DUR={"Wintersport":90,"American Football":200,"Leichtathletik":180,"Schwimmen":150,"Beachvolleyball":60,"Golf":300,"Radsport":90,"Fußball":115,"Darts":210,"Rugby":110,"Handball":100,"Motorsport":120};
+const COLOR={"Wintersport":"--c-winter","American Football":"--c-af","Leichtathletik":"--c-la","Schwimmen":"--c-swim","Beachvolleyball":"--c-beach","Golf":"--c-golf","Padel":"--c-padel","Radsport":"--c-rad","Fußball":"--c-fussball","Darts":"--c-darts","Rugby":"--c-rugby","Handball":"--c-handball","Motorsport":"--c-motorsport"};
+const DUR={"Wintersport":90,"American Football":200,"Leichtathletik":180,"Schwimmen":150,"Beachvolleyball":60,"Golf":300,"Padel":120,"Radsport":90,"Fußball":115,"Darts":210,"Rugby":110,"Handball":100,"Motorsport":120};
 const sc=s=>`var(${COLOR[s]||"--c-sonst"})`;
 const icon=(s,sm)=>`<span class="ico${sm?" sm":""}" style="--sc:${sc(s)}" title="${esc(s)}" aria-label="${esc(s)}">${ICONS[s]||ICONS._}</span>`;
 const WD=["So","Mo","Di","Mi","Do","Fr","Sa"], WDL=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
@@ -749,7 +752,7 @@ function countdown(dl){
   const h=Math.floor(dl/60), m=dl%60;
   return `in ${h}:${String(m).padStart(2,"0")} h`;
 }
-const FREE=["ard","das erste","zdf","sport1","rtl","rtl+ free","nitro","prosieben","pro7","sat.1","sat1","kabel eins","welt","welt tv","joyn","eurosport 1","dmax","tele 5","sportschau","sportstudio","n-tv","ntv","servustv","sky sport news","dazn (free)","magentasport (free)","dyn (free)","mdr","ndr","wdr","br","hr","swr","rbb"];
+const FREE=["ard","das erste","zdf","sport1","rtl","rtl+ free","nitro","prosieben","pro7","sat.1","sat1","kabel eins","welt","welt tv","joyn","eurosport 1","dmax","tele 5","sportschau","sportstudio","n-tv","ntv","servustv","sky sport news","dazn (free)","magentasport (free)","dyn (free)","red bull tv","mdr","ndr","wdr","br","hr","swr","rbb"];
 const isFree=e=>(e.tv||[]).some(x=>FREE.includes(String(x).toLowerCase().trim()));
 const FTV='<span class="ftv" title="Im Free-TV zu sehen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="9" rx="2"/><path d="M5.5 14.5h5"/></svg>Free-TV</span>';
 const tvText=e=>(e.tv&&e.tv.length)?e.tv.join(" · "):"Sender offen";
