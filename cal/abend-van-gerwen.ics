@@ -9,12 +9,12 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:c206d6b2818e6c3a7364@matchday
-DTSTAMP:20261227T045046Z
+DTSTAMP:20261228T045023Z
 DTSTART:20261229T190000Z
 DTEND:20261229T223000Z
 SUMMARY:Abend: van Gerwen – Joyce und zwei Achtelfinals
 DESCRIPTION:Darts-WM 2027 · 3. Runde und Achtelfinale · Sport1 · DAZN 
- · Achtelfinal-Paarungen stehen nach der 3. Runde fest
+ · Zwei Achtelfinals\, Auswahl noch offen
 LOCATION:Sport1 · DAZN
 END:VEVENT
 END:VCALENDAR
